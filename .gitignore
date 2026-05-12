@@ -1,0 +1,45 @@
+# Virtual environment
+env/
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Distribution / packaging
+*.so
+*.dylib
+
+# Logs
+*.log
+
+# Dataset (large files)
+dataset/
+scripts/dataset2/model.yml
+
+# Output images
+notebooks/output_images/
+notebooks/cropped_tiles/
+notebooks2/output_images/
