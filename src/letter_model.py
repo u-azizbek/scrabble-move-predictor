@@ -7,8 +7,11 @@ import os
 
 from util import *
 
-DATASET_PATH = "/Users/future/Desktop/Master AIE/AI Lab/ws2024-applied-ai-lab-project/scripts/dataset2/"
-MODEL_PATH = "/Users/future/Desktop/Master AIE/AI Lab/ws2024-applied-ai-lab-project/scripts/dataset2/model.yml"
+_SRC_DIR = os.path.dirname(os.path.abspath(__file__))
+_PROJECT_ROOT = os.path.dirname(_SRC_DIR)
+
+DATASET_PATH = os.path.join(_PROJECT_ROOT, "data", "training")
+MODEL_PATH = os.path.join(_PROJECT_ROOT, "data", "training", "model.yml")
 
 
 def to_sample(img):
