@@ -1,0 +1,1 @@
+# scrabble-move-predictor
