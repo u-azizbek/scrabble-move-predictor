@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scrabble-vision"
+version = "2.0.0"
+description = "Read a Scrabble board from a photo and score the move between two photos."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Azizbek Urmonov" }, { name = "Haci Mustafa Demir" }]
+dependencies = ["numpy>=1.24", "opencv-contrib-python-headless>=4.8", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+notebooks = ["matplotlib", "jupyter"]
+
+[project.scripts]
+scrabble-vision = "scrabble_vision.cli:main"
+
+[tool.setuptools]
+packages = ["scrabble_vision"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
