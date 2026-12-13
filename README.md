@@ -1,18 +1,58 @@
 # Scrabble Move Predictor
 
-A computer-vision pipeline that reads a Scrabble board from a photo, identifies all tiles, and scores the current move — no manual input required.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
+
+A computer-vision pipeline that reads a Scrabble board from a single photo, recognises every tile and **scores the move automatically**, with no manual input.
+
+Built as a two-person project for the Applied AI Lab at **Universität Passau**. The full write-up is in [`Report/Final_report{Scrabble}.pdf`](Report/).
+
+| Input photo | Rectified board |
+|:---:|:---:|
+| <img src="notebooks/assets/sample.jpg" width="380" /> | <img src="notebooks/assets/output_images/transformed_scrabble_board.jpg" width="320" /> |
 
 ---
 
-## How It Works
+## Highlights
 
-1. **Corner detection** — locates the board using ArUco fiducial markers (falls back to contour detection if markers are absent).
-2. **Perspective correction** — warps the board region into a clean square image.
-3. **Tile detection** — finds letter tiles via adaptive thresholding and contour analysis.
-4. **Letter classification** — classifies each tile with an OpenCV KNN model trained on hand-labelled images.
-5. **Blank detection** — identifies blank tiles by comparing pixel variance against neighbouring cells (Z-score outlier test).
-6. **Scoring** — applies the standard Scrabble letter/word multiplier grid and validates words against the TWL06 tournament dictionary.
-7. **Scoreboard** — tracks tile counts, player scores, and turn history across a full game.
+- **No OCR.** Letters are recognised by a K-Nearest-Neighbours classifier trained on hand-labelled tile crops, which the project report found more robust than an OCR-based approach under varied angles and lighting.
+- **Robust board detection.** ArUco markers when available, with a contour-based fallback, followed by a perspective warp to a clean 15 × 15 grid.
+- **Full Scrabble scoring.** Letter and word multipliers, cross-words formed by a move, blank tiles, and word validation against the TWL06 tournament dictionary.
+- **Game tracking.** A scoreboard follows tile counts, player scores and turn history across a whole game.
+
+## How it works
+
+```
+photo ─► corner detection ─► perspective warp ─► tile detection ─► KNN letter classifier
+                                                                         │
+                       scoreboard ◄─ move scoring ◄─ word validation ◄───┘
+```
+
+1. **Corner detection**: locates the board with ArUco fiducial markers, falling back to contour detection.
+2. **Perspective correction**: warps the board into a square, axis-aligned image.
+3. **Tile detection**: finds letter tiles with adaptive thresholding and contour analysis.
+4. **Letter classification**: an OpenCV KNN model trained on hand-labelled tile images (`data/training/a…z`).
+5. **Blank detection**: flags blank tiles by comparing pixel variance with neighbouring cells (Z-score outlier test).
+6. **Scoring**: applies the standard multiplier grid and validates words against TWL06.
+7. **Scoreboard**: tracks scores and turn history across a game.
+
+## Results
+
+| Metric | Value | Source |
+|---|---|---|
+| Letter classification accuracy (KNN, validation set) | **≈ 72%** | Project report, Section 5.4 |
+| Board images in the dataset | 55 photos (`data/raw/`) | Repository |
+
+Most errors came from visually similar letters and difficult lighting. The report discusses these and proposes a CNN classifier as the next step.
+
+## Team
+
+| Member | Contribution |
+|---|---|
+| **Azizbek Urmonov** | KNN letter classifier, scoring logic, end-to-end pipeline integration |
+| Haci Mustafa Demir | Data collection, preprocessing, board segmentation |
 
 ---
 
@@ -58,7 +98,7 @@ scrabble-move-predictor/
 │   └── dictionary/
 │       └── scrabble_words.txt  # Full word list (backup; twl.py is self-contained)
 │
-├── report/
+├── Report/
 │   ├── template.tex            # LaTeX report template
 │   └── Final_report{Scrabble}.pdf
 │
@@ -73,7 +113,7 @@ scrabble-move-predictor/
 ### 1. Clone the repository
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/u-azizbek/scrabble-move-predictor.git
 cd scrabble-move-predictor
 ```
 
@@ -88,9 +128,10 @@ source .venv/bin/activate
 
 ```bash
 pip install -r requirements.txt
+pip install opencv-contrib-python matplotlib
 ```
 
-> **Note:** OpenCV with ArUco support is required. `opencv-contrib-python` is recommended over the base `opencv-python` package if ArUco markers are used.
+> **Note:** `requirements.txt` does not list OpenCV. Install `opencv-contrib-python` (rather than `opencv-python`), because ArUco marker detection lives in the contrib modules.
 
 ---
 
@@ -145,12 +186,12 @@ Key libraries (see `requirements.txt` for pinned versions):
 
 - `opencv-python` / `opencv-contrib-python` — image processing and KNN classifier
 - `numpy` — array operations
-- `torch` — (present in requirements; reserved for future deep-learning classifier)
+- `torch` — listed in requirements but not used by the current KNN pipeline; reserved for a future CNN classifier
 - `pandas` — data utilities
 - `matplotlib` — visualisation
 
 ---
 
-## License
+## Acknowledgements
 
-This project was developed as part of an Applied AI Lab coursework assignment.
+Developed for the Applied AI Lab at Universität Passau by Azizbek Urmonov and Haci Mustafa Demir.
