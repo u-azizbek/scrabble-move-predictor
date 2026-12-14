@@ -1,0 +1,14 @@
+image,label,split
+notebooks/assets/sample.jpg,sample.txt,tuning
+data/raw/img_8.jpg,final_board.txt,tuning
+data/raw/img_1.jpg,final_board.txt,test
+data/raw/img_2.jpg,final_board.txt,test
+data/raw/img_6.jpg,final_board.txt,test
+data/raw/img_12.jpg,final_board.txt,test
+data/raw/img_14.jpg,final_board.txt,test
+data/raw/img_23.jpg,final_board.txt,test
+data/raw/img_24.jpg,final_board.txt,test
+data/raw/img_29.jpg,final_board.txt,test
+data/raw/img_44.jpg,final_board.txt,test
+data/raw/img_45.jpg,final_board.txt,test
+data/raw/img_47.jpg,final_board.txt,test

@@ -43,3 +43,7 @@ scripts/dataset2/model.yml
 notebooks/output_images/
 notebooks/cropped_tiles/
 notebooks2/output_images/
+
+# Local outputs
+*.annotated.jpg
+.pytest_cache/

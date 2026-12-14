@@ -50,6 +50,8 @@ class BlankFinder:
         patch = cv2.getRectSubPix(channel, [w,w], center)
 
         mean, stddev = cv2.meanStdDev(patch)
+        # cv2.meanStdDev returns 1x1 arrays; NumPy 2 refuses to format those with "%f".
+        mean, stddev = float(mean[0][0]), float(stddev[0][0])
         cv = stddev / mean * 100
 
         cv2.putText(draw, "%.1f" % mean , [center[0]-5, center[1]], cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0,0,255))
